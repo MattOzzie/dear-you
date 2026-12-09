@@ -106,10 +106,16 @@ function openPopup(name) {
     planetSubtitle.textContent = planet.title;
     planetMessage.textContent = planet.message;
     if (planetImage && planetPhotos[name]) {
+    planetImage.style.opacity = "0";
+
+    planetImage.onload = () => {
+        planetImage.style.opacity = "1";
+    };
+
     planetImage.src = planetPhotos[name];
     planetImage.alt = `A special memory for ${name}`;
 }
-
+   
     planetInfo.dataset.planet = name;
 
     planets.forEach((item) => {
