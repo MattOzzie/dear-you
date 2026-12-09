@@ -72,14 +72,14 @@ const planetMessages = {
 ========================= */
 
 const planetPhotos = {
-    mercury: "images/mercury.jpg",
-    venus: "images/venus.jpg",
-    earth: "images/earth.jpg",
-    mars: "images/mars.jpg",
-    jupiter: "images/jupiter.jpg",
-    saturn: "images/saturn.jpg",
-    uranus: "images/uranus.jpg",
-    neptune: "images/neptune.jpg"
+    mercury: "mercury.jpg",
+    venus: "venus.jpg",
+    earth: "earth.jpg",
+    mars: "mars.jpg",
+    jupiter: "jupiter.jpg",
+    saturn: "saturn.jpg",
+    uranus: "uranus.jpg",
+    neptune: "neptune.jpg"
 };
 
 /* =========================
