@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" type="image/jpeg" href="favicon.jpg">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#10101c">
+    <title>Dear, You — Our Little Universe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Nunito:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+
+    <meta property="og:title" content="Dear, You.">
+<meta property="og:description" content="Somewhere in this universe, there's you.">
+<meta property="og:image" content="URL-FOTO-KAMU">
+<meta property="og:type" content="website">
+</head>
+<body>
+
+<main>
+    <!-- BACKGROUND -->
+    <div class="stars"></div>
+    <div class="nebula"></div>
+
+    <div class="star-glow" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <div class="shooting-stars" aria-hidden="true">
+        <span></span>
+        <span></span>
+        <span></span>
+    </div>
+
+    <!-- INTRO -->
+    <h1>Dear, You.</h1>
+    <p>Somewhere in this universe, there's you.</p>
+
+    <!-- BACKGROUND MUSIC -->
+<audio id="background-music" loop>
+    <source src="anchor.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+    <!-- SOLAR SYSTEM -->
+    <div class="solar-system">
+
+        <div class="sun">
+            <div class="sun-glow"></div>
+        </div>
+
+        <div class="orbit orbit-mercury">
+            <div class="planet mercury"
+                 data-planet="mercury"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Open Mercury message"></div>
+        </div>
+
+        <div class="orbit orbit-venus">
+            <div class="planet venus"
+                 data-planet="venus"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Open Venus message"></div>
+        </div>
+
+        <div class="orbit orbit-earth">
+            <div class="planet earth"
+                 data-planet="earth"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Open Earth message"></div>
+        </div>
+
+        <div class="orbit orbit-mars">
+            <div class="planet mars"
+                 data-planet="mars"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Open Mars message"></div>
+        </div>
+
+        <div class="orbit orbit-jupiter">
+            <div class="planet jupiter"
+                 data-planet="jupiter"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Open Jupiter message"></div>
+        </div>
+
+        <div class="orbit orbit-saturn">
+            <div class="saturn-system">
+                <div class="saturn-ring-back"></div>
+
+                <div class="planet saturn"
+                     data-planet="saturn"
+                     role="button"
+                     tabindex="0"
+                     aria-label="Open Saturn message"></div>
+
+                <div class="saturn-ring-front"></div>
+            </div>
+        </div>
+
+        <div class="orbit orbit-uranus">
+            <div class="planet uranus"
+                 data-planet="uranus"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Open Uranus message"></div>
+        </div>
+
+        <div class="orbit orbit-neptune">
+            <div class="planet neptune"
+                 data-planet="neptune"
+                 role="button"
+                 tabindex="0"
+                 aria-label="Open Neptune message"></div>
+        </div>
+
+    </div>
+
+    <!-- MAKE A WISH -->
+    <section class="wish-section" id="make-a-wish">
+
+        <div class="wish-star" aria-hidden="true">✦</div>
+
+        <h2>A Wish for the Universe</h2>
+
+        <p>
+            If you could wish for anything,
+            what would it be?
+        </p>
+
+        <button type="button" id="wish-open">
+            Make a Wish
+        </button>
+
+        <form id="wish-form" hidden>
+
+            <label for="wish-message">
+                Write your little wish here...
+            </label>
+
+            <textarea
+                id="wish-message"
+                name="wish"
+                rows="4"
+                maxlength="1000"
+                placeholder="Dear universe..."
+                required
+            ></textarea>
+
+            <input
+                type="hidden"
+                name="_subject"
+                value="A New Wish from Dear, You"
+            >
+
+            <button type="submit" id="wish-submit">
+                Send My Wish
+            </button>
+
+        </form>
+
+        <p
+            id="wish-status"
+            class="wish-status"
+            aria-live="polite"
+        ></p>
+
+    </section>
+
+    <!-- MATCH OUR UNIVERSE -->
+    <section class="match-section" id="match-game">
+
+        <div class="match-label">WANNA PLAY THE GAME?</div>
+
+        <h2>Match Our Universe</h2>
+
+        <p class="match-description">
+            Find the matching pairs hidden among the stars.
+        </p>
+
+        <div class="match-progress" aria-live="polite">
+            <span id="match-count">0</span>
+            <span> / 6 pairs found</span>
+        </div>
+
+        <div class="match-board" id="match-board">
+
+            <button class="match-card" type="button" data-pair="star" aria-label="Hidden card" aria-pressed="false">
+                <span class="card-back">✦</span>
+                <span class="card-front">★</span>
+            </button>
+
+            <button class="match-card" type="button" data-pair="moon" aria-label="Hidden card" aria-pressed="false">
+                <span class="card-back">✦</span>
+                <span class="card-front">☾</span>
+            </button>
+
+            <button class="match-card" type="button" data-pair="earth" aria-label="Hidden card" aria-pressed="false">
+                <span class="card-back">✦</span>
+                <span class="card-front">🌍</span>
+            </button>
+
+            <button class="match-card" type="button" data-pair="heart" aria-label="Hidden card" aria-pressed="false">
+                <span class="card-back">✦</span>
+                <span class="card-front">♡</span>
+            </button>
+
+            <button class="match-card" type="button" data-pair="comet" aria-label="Hidden card" aria-pressed="false">
+                <span class="card-back">✦</span>
+                <span class="card-front">☄</span>
+            </button>
+
+            <button class="match-card" type="button" data-pair="saturn" aria-label="Hidden card" aria-pressed="false">
+                <span class="card-back">✦</span>
+                <span class="card-front">🪐</span>
+            </button>
+
+            <button class="match-card" type="button" data-pair="heart" aria-label="Hidden card" aria-pressed="false">
+                <span class="card-back">✦</span>
+                <span class="card-front">♡</span>
+            </button>
+
+            <button class="match-card" type="button" data-pair="star" aria-label="Hidden card" aria-pressed="false">
+                <span class="card-back">✦</span>
+                <span class="card-front">★</span>
+            </button>
+
+            <button class="match-card" type="button" data-pair="saturn" aria-label="Hidden card" aria-pressed="false">
+                <span class="card-back">✦</span>
+                <span class="card-front">🪐</span>
+            </button>
+
+            <button class="match-card" type="button" data-pair="comet" aria-label="Hidden card" aria-pressed="false">
+                <span class="card-back">✦</span>
+                <span class="card-front">☄</span>
+            </button>
+
+            <button class="match-card" type="button" data-pair="moon" aria-label="Hidden card" aria-pressed="false">
+                <span class="card-back">✦</span>
+                <span class="card-front">☾</span>
+            </button>
+
+            <button class="match-card" type="button" data-pair="earth" aria-label="Hidden card" aria-pressed="false">
+                <span class="card-back">✦</span>
+                <span class="card-front">🌍</span>
+            </button>
+
+        </div>
+
+        <p class="match-hint" id="match-hint" aria-live="polite">
+            Take your time, little explorer.
+        </p>
+
+        <!-- GAME REWARD -->
+        <div class="match-complete" id="match-complete" hidden>
+
+            <div class="reward-stars">✦ ✧ ✦</div>
+
+            <h3>You found them all!</h3>
+
+            <p>
+                You found every little piece of this universe.
+                But there's one thing I hope you'll never stop finding...
+            </p>
+
+            <button
+                type="button"
+                id="open-surprise"
+                class="open-surprise"
+            >
+                Top Secret. Kinda.
+            </button>
+
+
+            <!-- SURPRISE LETTER -->
+            <div class="surprise-letter" id="surprise-letter" hidden>
+
+                <div class="letter-symbol">♡</div>
+
+                <div class="letter-label">WRITTEN IN THE STARS</div>
+
+                <h4>If I Could Choose Again.</h4>
+
+                <p>
+                    There was a time when I didn't really know what
+                    I was doing with my life. Banyak hal yang terasa
+                    membingungkan, hari-hari yang rasanya cuma lewat
+                    gitu aja, and sometimes I forgot what it felt
+                    like to genuinely look forward to something.
+                    Then you came along.
+                </p>
+
+                <p>
+                    Out of all the stars in this endless universe,
+                    somehow, I found you.
+                </p>
+
+                <p>
+                    Lucu ya, how someone's presence can change so many
+                    things without even trying. You brought colors back
+                    into days that once felt ordinary. You made me excited
+                    about the simplest things, and somehow, being here doesn't
+                    feel as heavy as it used to.
+                </p>
+
+                <p>
+                    I don't know if you realize how much you've changed
+                    things for me. Mungkin aku ga selalu bisa menjelaskan
+                    dengan kata-kata, but I hope you know that having you
+                    around means more than I could ever put into a message.
+                </p>
+
+                <p>
+                    Thank you for staying, for being yourself, for making
+                    me feel things I thought I'd forgotten. You deserve
+                    to be loved, appreciated, and chosen every single day.
+                </p>
+
+                <p>
+                    I don't know how many beautiful things this universe
+                    still has waiting for us, but I hope I get to discover
+                    more of them with you. And if life ever gives me the
+                    chance to meet you all over again, I'd still find my way
+                    to you. No second thoughts.
+                </p>
+
+                <p>
+                    Thank you for being part of my little universe.
+                    You make it feel a little less ordinary.
+                </p>
+
+                <div class="letter-divider">✦ &nbsp; ✧ &nbsp; ✦</div>
+
+                <span class="letter-sign">
+                    Yours,<br>
+                    through it all.
+                </span>
+
+            </div>
+        </div>
+
+        <button
+            type="button"
+            id="match-restart"
+            class="match-restart"
+        >
+            Play Again
+        </button>
+
+    </section>
+
+
+<!-- FORTUNE COOKIE -->
+<section class="fortune-section" id="fortune">
+
+    <p class="fortune-label">A LITTLE BIT OF LUCK</p>
+
+    <h2>Fortune Cookie</h2>
+
+    <p class="fortune-description">
+        A tiny cookie has something to tell you...
+    </p>
+
+    <div class="cookie-container" id="cookie-container">
+
+        <button class="fortune-cookie" id="fortune-cookie" type="button">
+            <span class="cookie-left">🥠</span>
+        </button>
+
+        <div class="fortune-paper" id="fortune-paper">
+            <span id="fortune-text"></span>
+        </div>
+
+        <div class="cookie-sparkles" id="cookie-sparkles">
+    <span>✦</span>
+    <span>✧</span>
+    <span>✦</span>
+    <span>⋆</span>
+    <span>✧</span>
+</div>
+
+    </div>
+
+    <p class="fortune-hint" id="fortune-hint">
+        Tap the cookie to reveal your fortune!
+    </p>
+
+</section>
+
+
+<!-- FINAL NOTE -->
+<section class="final-note">
+
+    <div class="final-star">✦</div>
+
+    <span class="final-label">BEYOND THIS UNIVERSE</span>
+
+    <h2>And That's Not All.</h2>
+
+    <p>
+        You've reached the end of this little universe.
+    </p>
+
+    <p>
+        But if there's one thing I hope you take with you,
+        it's this: somewhere in this endless universe,
+        there's someone who's really glad to have found you.
+    </p>
+
+    <p class="final-thanks">
+        Thank you for being here. ♡
+    </p>
+
+</section>
+
+<!-- PLANET POPUP -->
+<div class="planet-overlay" id="planet-overlay"></div>
+
+<div
+    class="planet-info"
+    id="planet-info"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="planet-name"
+    aria-describedby="planet-message"
+>
+    <h2 id="planet-name">Earth</h2>
+
+    <div class="popup-divider"></div>
+
+    <span id="planet-subtitle">My Little World</span>
+
+    <div class="planet-photo">
+        <img
+            id="planet-image"
+            src="images/earth.jpg"
+            alt="A special memory"
+        >
+    </div>
+
+    <p id="planet-message">A little message for you.</p>
+
+    <button type="button" id="close-info">
+        Back to universe
+    </button>
+</div>
+
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
