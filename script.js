@@ -4,6 +4,7 @@
    COMPLETE SCRIPT
 ================================================== */
 
+
 /* =========================
    ELEMENTS
 ========================= */
@@ -21,6 +22,7 @@ const closeInfo = document.getElementById("close-info");
 const planetOverlay = document.getElementById("planet-overlay");
 const main = document.querySelector("main");
 
+
 /* =========================
    PLANET MESSAGES
 ========================= */
@@ -37,35 +39,36 @@ const planetMessages = {
     },
 
     earth: {
-    title: "My Little World",
-    message: "Somehow, you've become a part of my everyday world. You're in the little things I want to share, the stories I can't wait to tell, and the moments I wish could last a little longer. Life feels a little more colorful with you in it."
+        title: "My Little World",
+        message: "Somehow, you've become a part of my everyday world. You're in the little things I want to share, the stories I can't wait to tell, and the moments I wish could last a little longer. Life feels a little more colorful with you in it."
     },
 
     mars: {
-    title: "Through Every Distance",
-    message: "I know not every day will be easy. There will be busy days, misunderstandings, and moments when things don't go as planned. But I hope we never forget that we're on the same side. I want us to keep learning, understanding, and choosing each other."
+        title: "Through Every Distance",
+        message: "I know not every day will be easy. There will be busy days, misunderstandings, and moments when things don't go as planned. But I hope we never forget that we're on the same side. I want us to keep learning, understanding, and choosing each other."
     },
 
     jupiter: {
-    title: "My Greatest Wonder",
-    message: "Out of all the incredible things this universe has to offer, meeting you is still one of my favorite wonders. I admire the little things that make you who you are, even the things you might not notice about yourself. I'm grateful I get to know you a little more every day."
+        title: "My Greatest Wonder",
+        message: "Out of all the incredible things this universe has to offer, meeting you is still one of my favorite wonders. I admire the little things that make you who you are, even the things you might not notice about yourself. I'm grateful I get to know you a little more every day."
     },
 
     saturn: {
-    title: "Our Timeless Moments",
-    message: "I hope we collect countless little memories together. The random conversations, the silly jokes, the quiet moments, and all the things that might seem ordinary to everyone else. I want to remember them because they happened with you."
+        title: "Our Timeless Moments",
+        message: "I hope we collect countless little memories together. The random conversations, the silly jokes, the quiet moments, and all the things that might seem ordinary to everyone else. I want to remember them because they happened with you."
     },
 
     uranus: {
-    title: "Everything Ahead",
-    message: "There's still so much we haven't experienced, so many places we haven't seen, and so many stories waiting to happen. I don't know exactly what the future holds, but I hope we get to discover some of it together, one little moment at a time."
+        title: "Everything Ahead",
+        message: "There's still so much we haven't experienced, so many places we haven't seen, and so many stories waiting to happen. I don't know exactly what the future holds, but I hope we get to discover some of it together, one little moment at a time."
     },
 
     neptune: {
-    title: "Until The End",
-    message: "If there's one thing I hope you never forget, it's that you are deeply appreciated. Thank you for being part of my life and letting me be part of yours. Wherever this universe takes us, I'll always be grateful that somewhere along the way, I found you."
+        title: "Until The End",
+        message: "If there's one thing I hope you never forget, it's that you are deeply appreciated. Thank you for being part of my life and letting me be part of yours. Wherever this universe takes us, I'll always be grateful that somewhere along the way, I found you."
     }
 };
+
 
 /* =========================
    PLANET PHOTOS
@@ -82,12 +85,15 @@ const planetPhotos = {
     neptune: "neptune.jpg"
 };
 
+
 /* =========================
    STATE
 ========================= */
 
 let closeTimer = null;
 let lastSelectedPlanet = null;
+let imageRequestId = 0;
+
 
 /* =========================
    OPEN POPUP
@@ -105,18 +111,43 @@ function openPopup(name) {
 
     planetSubtitle.textContent = planet.title;
     planetMessage.textContent = planet.message;
-    if (planetImage && planetPhotos[name]) {
-    planetImage.style.opacity = "0";
 
-    planetImage.onload = () => {
-        planetImage.style.opacity = "1";
-    };
-
-    planetImage.src = planetPhotos[name];
-    planetImage.alt = `A special memory for ${name}`;
-}
-   
+    // Set the active planet before loading its image
     planetInfo.dataset.planet = name;
+
+    // Prevent older image requests from replacing newer ones
+    const currentRequest = ++imageRequestId;
+
+    if (planetImage && planetPhotos[name]) {
+        planetImage.style.opacity = "0";
+
+        const newImage = new Image();
+
+        newImage.onload = () => {
+            // Ignore outdated image requests
+            if (
+                currentRequest !== imageRequestId ||
+                planetInfo.dataset.planet !== name
+            ) {
+                return;
+            }
+
+            planetImage.src = newImage.src;
+            planetImage.alt = `A special memory for ${name}`;
+            planetImage.style.opacity = "1";
+        };
+
+        newImage.onerror = () => {
+            if (currentRequest !== imageRequestId) return;
+
+            console.error(
+                "Failed to load planet image:",
+                planetPhotos[name]
+            );
+        };
+
+        newImage.src = planetPhotos[name];
+    }
 
     planets.forEach((item) => {
         item.classList.remove("selected");
@@ -141,13 +172,16 @@ function openPopup(name) {
     });
 }
 
+
 /* =========================
    CLOSE POPUP
 ========================= */
 
 function closePopup() {
-    planetInfo.classList.remove("show");
+    // Cancel any image request still in progress
+    imageRequestId++;
 
+    planetInfo.classList.remove("show");
     main.classList.remove("popup-open");
 
     clearTimeout(closeTimer);
@@ -160,10 +194,11 @@ function closePopup() {
         planet.classList.remove("selected");
     });
 
-   if (lastSelectedPlanet) {
-    lastSelectedPlanet.focus({ preventScroll: true });
+    if (lastSelectedPlanet) {
+        lastSelectedPlanet.focus({ preventScroll: true });
+    }
 }
-}
+
 
 /* =========================
    PLANET CLICK EVENTS
@@ -175,6 +210,7 @@ planets.forEach((planet) => {
         openPopup(planetName);
     });
 });
+
 
 /* =========================
    PLANET KEYBOARD EVENTS
@@ -189,11 +225,13 @@ planets.forEach((planet) => {
     });
 });
 
+
 /* =========================
    CLOSE BUTTON
 ========================= */
 
 closeInfo.addEventListener("click", closePopup);
+
 
 /* =========================
    OVERLAY CLICK
@@ -204,6 +242,7 @@ planetOverlay.addEventListener("click", (event) => {
         closePopup();
     }
 });
+
 
 /* =========================
    ESCAPE KEY
@@ -218,6 +257,7 @@ document.addEventListener("keydown", (event) => {
     }
 });
 
+
 /* ==================================================
    MAKE A WISH
 ================================================== */
@@ -230,6 +270,7 @@ const wishStatus = document.getElementById("wish-status");
 
 const wishEndpoint = "https://formspree.io/f/xzegzlwj";
 
+
 /* =========================
    OPEN WISH FORM
 ========================= */
@@ -239,6 +280,7 @@ wishOpen.addEventListener("click", () => {
     wishOpen.hidden = true;
     wishMessage.focus();
 });
+
 
 /* =========================
    SUBMIT WISH
@@ -293,6 +335,7 @@ wishForm.addEventListener("submit", async (event) => {
 
 (() => {
     const board = document.getElementById("match-board");
+
     const cards = Array.from(
         document.querySelectorAll(".match-card")
     );
@@ -317,12 +360,15 @@ wishForm.addEventListener("submit", async (event) => {
     let pairsFound = 0;
     let mismatchTimer = null;
 
-    // Mengacak posisi kartu
+
+    // Shuffle cards
     function shuffleCards() {
         const shuffled = [...cards];
 
         for (let i = shuffled.length - 1; i > 0; i--) {
-            const randomIndex = Math.floor(Math.random() * (i + 1));
+            const randomIndex = Math.floor(
+                Math.random() * (i + 1)
+            );
 
             [shuffled[i], shuffled[randomIndex]] =
                 [shuffled[randomIndex], shuffled[i]];
@@ -331,7 +377,8 @@ wishForm.addEventListener("submit", async (event) => {
         shuffled.forEach(card => board.appendChild(card));
     }
 
-    // Membuka kartu
+
+    // Flip card
     function flipCard(card) {
         if (
             lockBoard ||
@@ -353,7 +400,8 @@ wishForm.addEventListener("submit", async (event) => {
         checkMatch();
     }
 
-    // Memeriksa kecocokan
+
+    // Check matching cards
     function checkMatch() {
         const isMatch =
             firstCard.dataset.pair === secondCard.dataset.pair;
@@ -388,6 +436,7 @@ wishForm.addEventListener("submit", async (event) => {
 
                 firstCard.setAttribute("aria-label", "Hidden card");
                 secondCard.setAttribute("aria-label", "Hidden card");
+
                 firstCard.setAttribute("aria-pressed", "false");
                 secondCard.setAttribute("aria-pressed", "false");
 
@@ -396,14 +445,16 @@ wishForm.addEventListener("submit", async (event) => {
         }
     }
 
-    // Mengatur giliran berikutnya
+
+    // Reset turn
     function resetTurn() {
         firstCard = null;
         secondCard = null;
         lockBoard = false;
     }
 
-    // Memulai atau mengulang permainan
+
+    // Start or restart game
     function startGame() {
         clearTimeout(mismatchTimer);
 
@@ -425,18 +476,22 @@ wishForm.addEventListener("submit", async (event) => {
         shuffleCards();
     }
 
-    // Event kartu
+
+    // Card events
     cards.forEach(card => {
         card.addEventListener("click", () => {
             flipCard(card);
         });
     });
 
-    // Tombol main ulang
+
+    // Restart button
     matchRestart.addEventListener("click", startGame);
 
-    // Mulai permainan pertama kali
+
+    // Start first game
     startGame();
+
 })();
 
 
@@ -454,6 +509,7 @@ if (openSurprise && surpriseLetter) {
     });
 }
 
+
 /* =========================
    REWARD STAR BURST
 ========================= */
@@ -464,16 +520,37 @@ function createStarBurst() {
 
     for (let i = 0; i < amount; i++) {
         const star = document.createElement("span");
+
         star.className = "match-burst";
+
         star.textContent = symbols[
             Math.floor(Math.random() * symbols.length)
         ];
 
-        star.style.setProperty("--start-x", `${45 + Math.random() * 10}vw`);
-        star.style.setProperty("--start-y", `${40 + Math.random() * 20}vh`);
-        star.style.setProperty("--move-x", `${(Math.random() - 0.5) * 500}px`);
-        star.style.setProperty("--move-y", `${(Math.random() - 0.5) * 500}px`);
-        star.style.setProperty("--star-size", `${12 + Math.random() * 16}px`);
+        star.style.setProperty(
+            "--start-x",
+            `${45 + Math.random() * 10}vw`
+        );
+
+        star.style.setProperty(
+            "--start-y",
+            `${40 + Math.random() * 20}vh`
+        );
+
+        star.style.setProperty(
+            "--move-x",
+            `${(Math.random() - 0.5) * 500}px`
+        );
+
+        star.style.setProperty(
+            "--move-y",
+            `${(Math.random() - 0.5) * 500}px`
+        );
+
+        star.style.setProperty(
+            "--star-size",
+            `${12 + Math.random() * 16}px`
+        );
 
         document.body.appendChild(star);
 
